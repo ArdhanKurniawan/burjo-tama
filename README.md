@@ -1,59 +1,49 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Burjo Tama — Sales & Expense Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Burjo Tama is an Indonesian-language web app developed as a capstone for the Software Engineering (Rekayasa Perangkat Lunak) course. The assignment called for applying software engineering stages to an organizational problem and producing a software application and a scientific article. After observing the area around the university campus, the project selected Kantin Burjo Tama as its case study.
 
-## About Laravel
+The project addressed the need for a single place to record daily sales and spending on essential supplies, calculate profit, and look up past records. It was designed to help canteen administrators review daily results without calculating profit by hand.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features and workflow
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. Sign in with an existing account to open the finance dashboard.
+2. Enter a date, daily cost of goods (HPP), and gross sales (omzet). The app stores profit as gross sales minus HPP and recalculates it when an entry is edited.
+3. Review entries in the paginated history, ordered newest first. Edit or delete records from the history.
+4. Use the dashboard to compare sales and costs by date and see totals for sales, costs, and profit across all entries. The app displays amounts in Indonesian rupiah (IDR).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Technology
 
-## Learning Laravel
+- PHP 8.2+ and Laravel 12 for routing, session-based sign-in, validation, and database access through Eloquent.
+- MySQL in the example environment, with Laravel migrations for the database schema.
+- Blade templates, Bootstrap 5.3 for the interface, and Chart.js for the dashboard. The finance views load Bootstrap and Chart.js from a CDN. The repository also includes Vite and Tailwind tooling.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Scope
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+The application records daily totals in a shared finance history. Itemized sales and purchases, inventory tracking, exports, and role management are outside the current scope.
 
-## Laravel Sponsors
+## Local setup
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Use PHP 8.2 or later with the PDO MySQL extension, Composer, and a local MySQL server. Copy `.env.example` to `.env`, create an empty database, and set the `DB_*` values in `.env` for that database. Start with the migrations and a fresh local account.
 
-### Premium Partners
+```sh
+composer install
+php artisan key:generate
+php artisan migrate
+php artisan tinker
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+In Tinker, create a local account. Replace the example email and password with values for your local setup, then exit Tinker.
 
-## Contributing
+```php
+\App\Models\User::create([
+    'name' => 'Local Admin',
+    'email' => 'admin@example.test',
+    'password' => 'replace-with-a-unique-local-password',
+]);
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```sh
+php artisan serve
+```
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Open [the local login page](http://127.0.0.1:8000/login). An internet connection lets the browser load Bootstrap and Chart.js for the interface and chart.
